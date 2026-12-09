@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Registration | Cognifyz</title>
+    <title>Student Registration</title>
 
     <!-- Bootstrap CSS -->
     <link
@@ -15,56 +15,87 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
 
-    <!-- Navigation -->
+    <!-- Navigation Bar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
             <a class="navbar-brand fw-bold" href="/">Student Portal</a>
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+            >
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarMenu">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#register">Register</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#register">Register</a>
+                    </li>
                 </ul>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="hero-section text-center">
+    <section id="home" class="hero-section text-center text-white">
         <div class="container">
-            <h1>Build Your Future With Us</h1>
-            <p>Take the next step in your learning journey.</p>
-            <a href="#register" class="btn btn-primary btn-lg">Register Now</a>
+            <h1 class="display-4 fw-bold">Welcome to Student Portal</h1>
+            <p class="lead">
+                Register today and take the next step in your learning journey.
+            </p>
+            <a href="#register" class="btn btn-light btn-lg mt-3">
+                Register Now
+            </a>
         </div>
     </section>
 
     <!-- About Section -->
     <section id="about" class="container py-5">
-        <h2 class="text-center mb-4">Why Join Us?</h2>
+        <h2 class="text-center mb-4">About Our Portal</h2>
+
         <div class="row g-4">
             <div class="col-md-4">
-                <div class="info-card">
-                    <h3>Learn</h3>
-                    <p>Explore new skills and strengthen your knowledge.</p>
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <h4 class="card-title">Easy Registration</h4>
+                        <p class="card-text">
+                            Register easily using our simple online form.
+                        </p>
+                    </div>
                 </div>
             </div>
+
             <div class="col-md-4">
-                <div class="info-card">
-                    <h3>Grow</h3>
-                    <p>Build confidence through practical learning.</p>
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <h4 class="card-title">Responsive Design</h4>
+                        <p class="card-text">
+                            Access the portal on desktops, tablets and mobiles.
+                        </p>
+                    </div>
                 </div>
             </div>
+
             <div class="col-md-4">
-                <div class="info-card">
-                    <h3>Achieve</h3>
-                    <p>Take meaningful steps toward your career goals.</p>
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <h4 class="card-title">Simple Experience</h4>
+                        <p class="card-text">
+                            Enjoy a clean and user-friendly registration process.
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -76,42 +107,101 @@
             <div class="registration-card mx-auto">
                 <h2 class="text-center mb-4">Student Registration</h2>
 
-                <form action="/submit" method="POST">
+                <!-- Success Message -->
+                <% if (success) { %>
+                    <div class="alert alert-success" role="alert">
+                        Registration submitted successfully!
+                    </div>
+                <% } %>
+
+                <!-- Error Messages -->
+                <% if (errors.length > 0) { %>
+                    <div class="alert alert-danger" role="alert">
+                        <strong>Please correct the following errors:</strong>
+                        <ul class="mb-0 mt-2">
+                            <% errors.forEach(error => { %>
+                                <li><%= error %></li>
+                            <% }) %>
+                        </ul>
+                    </div>
+                <% } %>
+
+                <!-- Registration Form -->
+                <form action="/submit" method="POST" id="registrationForm">
+
                     <div class="mb-3">
-                        <label class="form-label" for="fullName">Full Name</label>
-                        <input class="form-control" type="text"
-                            id="fullName" name="fullName" required>
+                        <label for="fullName" class="form-label">
+                            Full Name
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="fullName"
+                            name="fullName"
+                            placeholder="Enter your full name"
+                            required
+                        >
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label" for="email">Email Address</label>
-                        <input class="form-control" type="email"
-                            id="email" name="email" required>
+                        <label for="email" class="form-label">
+                            Email Address
+                        </label>
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label" for="phone">Phone Number</label>
-                        <input class="form-control" type="tel"
-                            id="phone" name="phone" required>
+                        <label for="phone" class="form-label">
+                            Phone Number
+                        </label>
+                        <input
+                            type="tel"
+                            class="form-control"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter 10-digit phone number"
+                            maxlength="10"
+                            required
+                        >
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label" for="age">Age</label>
-                        <input class="form-control" type="number"
-                            id="age" name="age" required>
+                        <label for="age" class="form-label">
+                            Age
+                        </label>
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="age"
+                            name="age"
+                            placeholder="Enter your age"
+                            min="18"
+                            max="60"
+                            required
+                        >
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100">
                         Submit Registration
                     </button>
+
                 </form>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="text-center py-3 bg-dark text-white">
-        <p class="mb-0">Task 3 - Cognifyz Full Stack Internship</p>
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">
+            &copy; 2026 Student Portal. All rights reserved.
+        </p>
     </footer>
 
     <!-- Bootstrap JavaScript -->
@@ -119,5 +209,6 @@
 
     <!-- Custom JavaScript -->
     <script src="/script.js"></script>
+
 </body>
 </html>
