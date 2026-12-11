@@ -1,0 +1,90 @@
+
+body {
+    background-color: #f4f7fb;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.navbar {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
+    font-weight: 700;
+    color: #212529;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+.form-control {
+    padding: 11px;
+    border-radius: 7px;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+.btn {
+    border-radius: 7px;
+    transition: 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.student-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #f8f9fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 9px;
+    transition: 0.2s ease;
+}
+
+.student-card:hover {
+    background: #eef4ff;
+    transform: translateY(-2px);
+}
+
+.student-info h5 {
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.student-info p {
+    margin-bottom: 0;
+    color: #6c757d;
+}
+
+.student-actions {
+    display: flex;
+    gap: 8px;
+}
+
+#message {
+    font-weight: 500;
+}
+
+@media (max-width: 576px) {
+    .student-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .student-actions {
+        width: 100%;
+    }
+}
