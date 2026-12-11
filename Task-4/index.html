@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Portal</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">
+                Student Portal
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#register">Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#students">Students</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container py-5">
+
+        <!-- Home Section -->
+        <section id="home" class="page-section">
+            <div class="text-center">
+                <h1>Welcome to Student Portal</h1>
+                <p>Register students and manage their information easily.</p>
+                <a href="#register" class="btn btn-primary">
+                    Get Started
+                </a>
+            </div>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="register" class="page-section d-none">
+            <h2 class="text-center mb-4">Student Registration</h2>
+
+            <div id="message"></div>
+
+            <form id="registrationForm" novalidate>
+
+                <div class="mb-3">
+                    <label for="fullName" class="form-label">
+                        Full Name
+                    </label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                    >
+                    <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">
+                        Email Address
+                    </label>
+                    <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        placeholder="Enter your email"
+                    >
+                    <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">
+                        Password
+                    </label>
+                    <input
+                        type="password"
+                        class="form-control"
+                        id="password"
+                        placeholder="Create a password"
+                    >
+
+                    <div class="progress mt-2">
+                        <div
+                            id="passwordStrength"
+                            class="progress-bar"
+                            role="progressbar"
+                            style="width: 0%"
+                        ></div>
+                    </div>
+
+                    <small id="strengthText" class="text-muted">
+                        Password strength: Not entered
+                    </small>
+
+                    <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="confirmPassword" class="form-label">
+                        Confirm Password
+                    </label>
+                    <input
+                        type="password"
+                        class="form-control"
+                        id="confirmPassword"
+                        placeholder="Confirm your password"
+                    >
+                    <div class="invalid-feedback"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Register Student
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Students Section -->
+        <section id="students" class="page-section d-none">
+            <h2 class="text-center mb-4">Registered Students</h2>
+
+            <div id="studentList" class="row g-3">
+                <p class="text-center text-muted">
+                    No students registered yet.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
